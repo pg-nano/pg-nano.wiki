@@ -15,7 +15,7 @@ To ensure your dynamic queries are safe from SQL injection attacks, you must use
 
 Some of the methods support query streaming, a feature that allows you to read the result rows one by one without having to load the entire result set into memory. This allows for faster time-to-first-byte and lower memory usage.
 
-To enable query streaming, use the `for..await` syntax pattern instead of using `await` on the return value.
+To enable query streaming, use the `for await` syntax pattern instead of using `await` on the return value.
 
 ```typescript
 import { sql } from 'pg-nano';
