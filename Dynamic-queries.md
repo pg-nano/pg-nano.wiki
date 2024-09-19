@@ -13,7 +13,7 @@ To ensure your dynamic queries are safe from SQL injection attacks, you must use
 
 #### Query streaming
 
-The following methods all support query streaming, a feature that allows you to read the result rows one by one without having to load the entire result set into memory. This allows for faster time-to-first-byte and lower memory usage.
+Some of the methods support query streaming, a feature that allows you to read the result rows one by one without having to load the entire result set into memory. This allows for faster time-to-first-byte and lower memory usage.
 
 To enable query streaming, use the `for..await` syntax pattern instead of using `await` on the return value.
 
@@ -33,6 +33,8 @@ for await (const row of client.queryRowList<User>(sql`SELECT * FROM users LIMIT 
 
 Execute one or more statements, returning an array of [`Result`](https://github.com/pg-nano/pg-nano/blob/6b4813742245d52eb699caab105b7be00d83631d/packages/pg-native/src/result.ts#L5-L12) objects (one per statement).
 
+*This method supports query streaming.*
+
 ```typescript
 import { sql } from 'pg-nano';
 import { client } from './client';
@@ -49,6 +51,8 @@ console.log(`${results.length} statements executed`);
 
 Execute one statement that returns multiple rows.
 
+*This method supports query streaming.*
+
 ```typescript
 import { sql } from 'pg-nano';
 import { client } from './client';
@@ -63,6 +67,8 @@ console.log(`Found ${users.length} active users`);
 ### queryValueList(sql)
 
 Execute one statement that returns multiple rows, each with a single column value. If any row has more than one column, the method will throw an error.
+
+*This method supports query streaming.*
 
 ```typescript
 import { sql } from 'pg-nano';
