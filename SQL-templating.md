@@ -3,6 +3,14 @@
 
 pg-nano comes with a built-in SQL templating library that allows for dynamic queries.
 
+```ts
+import { sql } from 'pg-nano'
+
+const adultUsersQuery = sql`
+  SELECT * FROM users WHERE age >= 18
+`
+```
+
 To embed values within a query, you must wrap them with one of the `sql` methods.
 
 #### Nesting
@@ -13,11 +21,9 @@ Queries defined with `sql` can be nested within other `sql` queries. This allows
 
 ### sql.val(value)
 
-Wrap a JS value to be used in the query as a “bind parameter”. This ensures there's no risk of SQL injection.
+Wrap a JS value to be used in the query as a “literal”. When the template is stringified, the given JS value is escaped using libpq's [`PQescapeLiteral`](https://www.postgresql.org/docs/current/libpq-exec.html#LIBPQ-PQESCAPELITERAL) function, ensuring there's no risk of SQL injection.
 
 The returned value is called a `SQLToken`, which can be used in a `sql` template.
-
-**Note:** Bind parameters can only be used for value interpolation. Arbitrary SQL expressions must use `sql.unsafe()` instead.
 
 ```ts
 import { sql } from 'pg-nano'
@@ -32,7 +38,7 @@ const users = await client.queryRowList(sql`
 
 ### sql.id(...names)
 
-Wrap an identifier (the name of a column, table, or other database object) to be used in the query. The identifier is properly escaped to prevent SQL injection.
+Wrap an identifier (the name of a column, table, or other database object) to be used in the query. The identifier is properly escaped with libpq's [`PQescapeIdentifier`](https://www.postgresql.org/docs/current/libpq-exec.html#LIBPQ-PQESCAPEIDENTIFIER) function.
 
 If you provide multiple names, they are joined with a dot and escaped individually.
 
