@@ -8,7 +8,7 @@ This is not ideal in many cases. You may need to update this callsite when the s
 
 #### Security
 
-To ensure your dynamic queries are safe from SQL injection attacks, you must use our `sql` tagged template literal to define the query. See the page on [SQL Templating](./sql-templating) for more information.
+To ensure your dynamic queries are safe from SQL injection attacks, you must use our `sql` tagged template literal to define the query. See the page on [SQL Templating](./SQL-templating) for more information.
 
 
 #### Query streaming
