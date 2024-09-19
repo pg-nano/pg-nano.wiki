@@ -105,7 +105,7 @@ console.log(userId ? `User found with ID: ${userId}` : 'No user found');
 
 ### queryValue(sql)
 
-Execute one statement that returns a single column value.
+Execute one statement that returns a single column value. If the statement returns no rows, the method will throw an error. If the statement returns multiple rows, the method will throw an error. If the statement returns a single row with multiple columns, the method will throw an error.
 
 ```typescript
 import { sql } from 'pg-nano';
