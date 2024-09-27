@@ -17,6 +17,10 @@ To embed values within a query, you must wrap them with one of the `sql` methods
 
 Queries defined with `sql` can be nested within other `sql` queries. This allows for powerful composition of queries. It can also make complex queries easy to read and maintain, especially when subqueries are used.
 
+#### Multiple statements
+
+When a `sql` query has more than one statement in it, they're executed in a single transaction, [unless](https://www.postgresql.org/docs/current/protocol-flow.html#PROTOCOL-FLOW-MULTI-STATEMENT) explicit `BEGIN`/`COMMIT` commands are used.
+
 ## Methods
 
 ### sql.val(value)
